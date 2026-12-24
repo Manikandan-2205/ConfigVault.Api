@@ -1,0 +1,20 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+*.pfx
+*.key
+*.pem
+*.cer
+*.p12
+TestResults/
+coverage/
+secrets.json
+appsettings.Local.json
+dev-certs/
+logs/
+
