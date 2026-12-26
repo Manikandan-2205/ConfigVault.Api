@@ -71,7 +71,7 @@ public sealed class JwtTokenService(KeyCertificateProvider certs, IOptions<JwtOp
         {
             new(JwtRegisteredClaimNames.Sub, userName),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N")),
-            new(ClaimTypes.Name, userName),
+            new(VaultClaimTypes.Name, userName),
             new(VaultClaimTypes.ActorType, ActorTypes.User),
             new(VaultClaimTypes.TokenPurpose, VaultClaimTypes.PurposeAccess),
             new(VaultClaimTypes.UserId, userId.ToString()),
@@ -81,7 +81,7 @@ public sealed class JwtTokenService(KeyCertificateProvider certs, IOptions<JwtOp
 
         if (isSystemAdmin)
         {
-            claims.Add(new Claim(ClaimTypes.Role, "SystemAdmin"));
+            claims.Add(new Claim(VaultClaimTypes.Role, "SystemAdmin"));
         }
 
         return CreateToken(claims, TimeSpan.FromMinutes(_options.TokenLifetimeMinutes));

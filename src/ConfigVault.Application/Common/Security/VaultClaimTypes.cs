@@ -3,6 +3,8 @@ namespace ConfigVault.Application.Common.Security;
 public static class VaultClaimTypes
 {
     public const string ActorType = "actor_type";
+    public const string Name = "name";
+    public const string Role = "role";
     public const string ApiClientId = "api_client_id";
     public const string ClientId = "client_id";
     public const string UserId = "uid";

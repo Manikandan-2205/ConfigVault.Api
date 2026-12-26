@@ -17,8 +17,9 @@ public sealed class HttpCurrentUserService(IHttpContextAccessor accessor) : ICur
         Principal?.FindFirstValue(VaultClaimTypes.ActorType) ?? ActorTypes.System;
 
     public string ActorName =>
-        Principal?.FindFirstValue(ClaimTypes.Name)
+        Principal?.FindFirstValue(VaultClaimTypes.Name)
         ?? Principal?.FindFirstValue(JwtRegisteredClaimNames.Sub)
+        ?? Principal?.FindFirstValue(ClaimTypes.Name)
         ?? Principal?.FindFirstValue(ClaimTypes.NameIdentifier)
         ?? "anonymous";
 

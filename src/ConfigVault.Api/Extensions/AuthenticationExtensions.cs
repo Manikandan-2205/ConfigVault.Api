@@ -32,6 +32,7 @@ public static class AuthenticationExtensions
             {
                 options.RequireHttpsMetadata = false; // Enforced by UseHttpsRedirection + IIS TLS in prod.
                 options.SaveToken = false;
+                options.MapInboundClaims = false;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
@@ -42,6 +43,8 @@ public static class AuthenticationExtensions
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new X509SecurityKey(certs.JwtSigningCertificate),
                     ValidAlgorithms = [SecurityAlgorithms.RsaSha256],
+                    NameClaimType = VaultClaimTypes.Name,
+                    RoleClaimType = VaultClaimTypes.Role,
                     ClockSkew = TimeSpan.FromSeconds(30)
                 };
 
